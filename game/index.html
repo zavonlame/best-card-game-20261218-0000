@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — The Ashen Court</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="embers" aria-hidden="true"></div>
+
+  <!-- Enemy side -->
+  <section id="enemy-bar" class="hero-bar"></section>
+  <section id="enemy-board" class="board" aria-label="Enemy board"></section>
+
+  <!-- Centre strip: round, message log, controls -->
+  <section id="midbar">
+    <div id="round-chip">ROUND 1</div>
+    <div id="log" aria-live="polite">Welcome to the Ashen Court.</div>
+    <div id="controls">
+      <button id="help-btn" title="How to play (H)">? HELP</button>
+      <button id="mute-btn" title="Sound on/off (M)">SOUND ON</button>
+      <button id="end-turn" title="End your turn (Space)">END TURN ▸</button>
+    </div>
+  </section>
+
+  <!-- Player side -->
+  <section id="player-board" class="board" aria-label="Your board"></section>
+  <section id="player-bar" class="hero-bar"></section>
+  <section id="hand" aria-label="Your hand"></section>
+
+  <div id="fx" aria-hidden="true"></div>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="overlay">
+    <div class="title-inner">
+      <div class="title-kicker">THE ASHEN COURT PRESENTS</div>
+      <h1>EMBERFALL<br><span>DUEL</span></h1>
+      <p class="title-sub">A card duel of embers and oaths. Build your board,
+        break their Guard, and bring the Warden's life to zero —
+        before yours burns out.</p>
+      <div id="title-cards" aria-hidden="true"></div>
+      <div id="difficulty-row"></div>
+      <div class="howto">
+        <div><b>PLAY</b> Click a glowing card (or keys 1–8). Mana refills and grows each round.</div>
+        <div><b>ATTACK</b> Click a ready creature, then a glowing target. GUARD must be struck first.</div>
+        <div><b>WIN</b> Reduce the Warden to 0 life. Empty deck? Fatigue burns 1, 2, 3…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Win / loss screen -->
+  <section id="end-screen" class="overlay hidden">
+    <div class="end-inner">
+      <div id="end-kicker">THE DUEL IS DECIDED</div>
+      <h1 id="end-title">VICTORY</h1>
+      <p id="end-sub"></p>
+      <div id="end-stats"></div>
+      <div class="end-buttons">
+        <button id="rematch-btn">REMATCH (R)</button>
+        <button id="menu-btn">CHANGE WARDEN</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Help overlay -->
+  <section id="help-screen" class="overlay hidden">
+    <div class="help-inner">
+      <h2>How the duel works</h2>
+      <ul>
+        <li><b>Life:</b> both heroes start at 20 (Wardens above Apprentice carry bonus life, shown on the title screen). At 0, the duel ends.</li>
+        <li><b>Mana:</b> you gain one more mana crystal each round, up to 8, refilled every turn. Card cost is the blue gem.</li>
+        <li><b>Creatures</b> show attack (bronze, bottom-left) and health (red, bottom-right). They cannot attack the turn they arrive unless SWIFT. Attacking a creature means it strikes back.</li>
+        <li><b>GUARD</b> creatures must be attacked before anything behind them. <b>VENOM</b> destroys any creature it wounds. <b>EMBER / MEND / DRAW</b> trigger when the card is played.</li>
+        <li><b>Spells</b> resolve once: Spark Bolt blasts a chosen target (Guard still protects), Mend Wounds heals, Deep Insight draws.</li>
+        <li><b>Decks:</b> 30 cards each, two copies of every card in the court. Drawing from an empty deck causes fatigue damage that grows each time.</li>
+        <li><b>Keys:</b> 1–8 play/select a hand card · Space ends turn · Esc cancels · H help · M mute · R rematch.</li>
+      </ul>
+      <button id="help-close">BACK TO THE DUEL</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
